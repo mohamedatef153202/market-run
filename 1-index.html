@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="description" content="جري السوق: لعبة جري لا نهائية في سوق الليل. اجمع الفوانيس، اتجنب العوائق، والعب أوفلاين من غير نت.">
+<title>جري السوق</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="جري السوق">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-row">
+      <div class="chip"><span class="lbl">النقاط</span><span id="score" class="num">0</span></div>
+      <div class="chip"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><ellipse cx="12" cy="12" rx="6" ry="7.5" fill="#ffcf7d"/><rect x="8" y="3.4" width="8" height="2.2" rx="1" fill="#b8462a"/><rect x="8" y="18.4" width="8" height="2.2" rx="1" fill="#b8462a"/></svg><span id="coins" class="num">0</span></div>
+      <button id="btnPause" class="icon-btn" aria-label="إيقاف مؤقت">❚❚</button>
+    </div>
+    <div id="shieldBadge" class="badge hidden">درع</div>
+  </div>
+
+  <div id="start" class="screen">
+    <div class="panel">
+      <img class="logo" src="icon-192.png" alt="" width="76" height="76">
+      <h1>جري السوق</h1>
+      <p class="tag">اجري في سوق الليل، اجمع الفوانيس، وابعد عن العوائق</p>
+      <button id="btnPlay" class="primary">ابدأ اللعب</button>
+      <div class="row">
+        <button id="btnHow" class="ghost">إزاي ألعب؟</button>
+        <button id="btnSound" class="ghost">🔊 الصوت</button>
+      </div>
+      <button id="btnInstall" class="install hidden">ثبّت اللعبة على تليفونك</button>
+      <a id="btnApk" class="apk hidden" href="market-run.apk" download>أو حمّل ملف التثبيت (APK)</a>
+      <p class="best">أفضل نتيجة: <span id="bestStart" class="num">0</span></p>
+    </div>
+    <div id="how" class="how hidden">
+      <p>اسحب <b>يمين</b> أو <b>شمال</b> تغيّر الحارة</p>
+      <p>اسحب <b>لفوق</b> تنط فوق الصندوق</p>
+      <p>اسحب <b>لتحت</b> تزحلق تحت اليافطة</p>
+      <p>على الكمبيوتر: الأسهم أو WASD</p>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>اللعبة متوقفة</h2>
+      <button id="btnResume" class="primary">كمّل</button>
+      <button id="btnQuit" class="ghost">ارجع للرئيسية</button>
+    </div>
+  </div>
+
+  <div id="over" class="screen hidden">
+    <div class="panel">
+      <h2>خلصت الجولة</h2>
+      <div id="record" class="record hidden">رقم قياسي جديد!</div>
+      <div class="scoreline"><span>النقاط</span><span id="finalScore" class="num big">0</span></div>
+      <div class="scoreline"><span>فوانيس</span><span id="finalCoins" class="num">0</span></div>
+      <div class="scoreline"><span>أفضل نتيجة</span><span id="bestOver" class="num">0</span></div>
+      <button id="btnAgain" class="primary">العب تاني</button>
+      <button id="btnHome" class="ghost">الرئيسية</button>
+    </div>
+  </div>
+
+  <div id="rotate" class="screen hidden">
+    <div class="panel"><p>لفّ التليفون بالطول عشان تلعب</p></div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
